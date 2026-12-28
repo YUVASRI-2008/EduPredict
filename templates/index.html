@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111936">
+  <title>EduPredict | Student Performance Prediction</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <img src="{{ url_for('static', filename='images/edupredict-logo.png') }}" alt="EduPredict logo">
+      <div class="brand-name">Edu<span>Predict</span></div>
+      <div class="brand-tag">PREDICT • PLAN • PERFORM</div>
+    </div>
+
+    <nav class="side-nav" aria-label="Main navigation">
+
+      <button class="nav-link active" type="button" data-page="home">
+        <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+        Home
+      </button>
+
+      <button class="nav-link" type="button" data-page="about">
+        <span class="nav-icon"><i class="fa-solid fa-circle-info"></i></span>
+        About
+      </button>
+
+      <button class="nav-link" type="button" data-page="insights">
+        <span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span>
+        Insights
+      </button>
+
+      <button class="nav-link" type="button" data-page="help">
+        <span class="nav-icon"><i class="fa-solid fa-headset"></i></span>
+        Help
+      </button>
+
+    </nav>
+
+    <div class="sidebar-note" id="sidebarNote">
+      Your Future<br>Our Prediction <span>♡</span>
+    </div>
+
+    <div class="sidebar-books" aria-hidden="true">
+      <i class="fa-solid fa-book-open"></i>
+      <i class="fa-solid fa-graduation-cap"></i>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="top-brand">
+        <span class="mini-cap">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </span>
+        Student Performance Prediction System
+      </div>
+
+      <div class="top-actions">
+
+        <span class="sun">
+          <i class="fa-solid fa-sun"></i>
+        </span>
+
+        <button class="theme-switch" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <span></span>
+        </button>
+
+        <i class="top-divider"></i>
+
+        <div class="student-menu">
+          <span class="avatar">
+            <i class="fa-solid fa-user-graduate"></i>
+          </span>
+          <b>Student</b>
+          <span class="chevron">⌄</span>
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="page-home">
+
+      <!-- HOME HERO -->
+      <div class="hero home-hero">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+            <i class="fa-solid fa-sparkles"></i>
+            YOUR ACADEMIC JOURNEY, MADE SMARTER
+          </div>
+
+          <h1>
+            Student Performance<br>
+            <span>Prediction</span> System
+          </h1>
+
+          <p>
+            Discover your academic potential with Machine Learning.
+            Enter your student details and explore your expected exam score.
+          </p>
+
+          <div class="hero-highlights">
+            <span>
+              <i class="fa-solid fa-circle-check"></i>
+              Smart Prediction
+            </span>
+
+            <span>
+              <i class="fa-solid fa-brain"></i>
+              Machine Learning
+            </span>
+          </div>
+
+        </div>
+
+        <div class="hero-art home-art">
+          <img
+            class="hero-student-image"
+            src="{{ url_for('static', filename='images/student-hero.png') }}"
+            alt="Student learning with laptop and academic charts"
+          >
+        </div>
+
+      </div>
+
+
+      <!-- HOME GRID -->
+      <div class="home-grid">
+
+        <!-- STUDENT FORM -->
+        <section class="panel form-panel">
+
+          <div class="panel-heading gradient-heading">
+            <span><i class="fa-solid fa-user-pen"></i></span>
+            Enter Student Details
+          </div>
+
+          <form id="predictionForm">
+
+            <div class="form-grid">
+
+              <label class="field">
+                <span><i class="fa-solid fa-book-open"></i> Hours Studied</span>
+                <div class="input-wrap">
+                  <input type="number" name="Hours_Studied" min="1" max="44" value="6" step="1" required>
+                  <small>hrs</small>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-calendar-check"></i> Attendance</span>
+                <div class="input-wrap">
+                  <input type="number" name="Attendance" min="60" max="100" value="92" step="1" required>
+                  <small>%</small>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-moon"></i> Sleep Hours</span>
+                <div class="input-wrap">
+                  <input type="number" name="Sleep_Hours" min="4" max="10" value="7" step="1" required>
+                  <small>hrs</small>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-trophy"></i> Previous Scores</span>
+                <div class="input-wrap">
+                  <input type="number" name="Previous_Scores" min="50" max="100" value="78" step="1" required>
+                  <small>%</small>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-chalkboard-user"></i> Tutoring Sessions</span>
+                <div class="input-wrap">
+                  <input type="number" name="Tutoring_Sessions" min="0" max="8" value="1" step="1" required>
+                  <small>sessions</small>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-person-running"></i> Physical Activity</span>
+                <div class="input-wrap">
+                  <input type="number" name="Physical_Activity" min="0" max="6" value="3" step="1" required>
+                  <small>hrs</small>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-people-roof"></i> Parental Involvement</span>
+                <div class="input-wrap">
+                  <select name="Parental_Involvement" required>
+                    <option value="High" selected>High</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-book"></i> Access to Resources</span>
+                <div class="input-wrap">
+                  <select name="Access_to_Resources" required>
+                    <option value="High" selected>High</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-palette"></i> Extracurricular Activities</span>
+                <div class="input-wrap">
+                  <select name="Extracurricular_Activities" required>
+                    <option value="Yes" selected>Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-star"></i> Motivation Level</span>
+                <div class="input-wrap">
+                  <select name="Motivation_Level" required>
+                    <option value="High" selected>High</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-wifi"></i> Internet Access</span>
+                <div class="input-wrap">
+                  <select name="Internet_Access" required>
+                    <option value="Yes" selected>Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-wallet"></i> Family Income</span>
+                <div class="input-wrap">
+                  <select name="Family_Income" required>
+                    <option value="High">High</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-chalkboard-user"></i> Teacher Quality</span>
+                <div class="input-wrap">
+                  <select name="Teacher_Quality" required>
+                    <option value="High" selected>High</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-school"></i> School Type</span>
+                <div class="input-wrap">
+                  <select name="School_Type" required>
+                    <option value="Private" selected>Private</option>
+                    <option value="Public">Public</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-users"></i> Peer Influence</span>
+                <div class="input-wrap">
+                  <select name="Peer_Influence" required>
+                    <option value="Positive" selected>Positive</option>
+                    <option value="Negative">Negative</option>
+                    <option value="Neutral">Neutral</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-puzzle-piece"></i> Learning Disabilities</span>
+                <div class="input-wrap">
+                  <select name="Learning_Disabilities" required>
+                    <option value="No" selected>No</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-graduation-cap"></i> Parental Education Level</span>
+                <div class="input-wrap">
+                  <select name="Parental_Education_Level" required>
+                    <option value="College" selected>College</option>
+                    <option value="High School">High School</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-location-dot"></i> Distance from Home</span>
+                <div class="input-wrap">
+                  <select name="Distance_from_Home" required>
+                    <option value="Near" selected>Near</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Far">Far</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="field">
+                <span><i class="fa-solid fa-user"></i> Gender</span>
+                <div class="input-wrap">
+                  <select name="Gender" required>
+                    <option value="Female" selected>Female</option>
+                    <option value="Male">Male</option>
+                  </select>
+                </div>
+              </label>
+
+            </div>
+
+            <button class="predict-btn" type="submit">
+              <span><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              Predict My Score
+              <b>→</b>
+            </button>
+
+            <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+          </form>
+
+        </section>
+
+
+        <!-- PREDICTION RESULT -->
+        <section class="panel result-panel">
+
+          <div class="panel-heading success-heading">
+            <span><i class="fa-solid fa-chart-pie"></i></span>
+            Prediction Result
+          </div>
+
+          <div class="result-content">
+
+            <div class="trophy" aria-hidden="true">
+              <div class="trophy-glow"></div>
+              <i class="fa-solid fa-trophy"></i>
+              <span class="trophy-star star-one">✦</span>
+              <span class="trophy-star star-two">✧</span>
+              <span class="trophy-star star-three">✦</span>
+            </div>
+
+            <div class="score-area">
+              <div class="score-pill">
+                <strong id="scoreValue">--.--</strong>
+                <span>/ 100</span>
+              </div>
+              <h3>Predicted Exam Score</h3>
+            </div>
+
+          </div>
+
+          <div class="result-bottom">
+
+            <div class="model-card">
+              <h3>
+                <i class="fa-solid fa-microchip"></i>
+                Model Details
+              </h3>
+
+              <div>
+                <span>Model Used</span>
+                <b id="modelName">Linear Regression</b>
+              </div>
+
+              <div>
+                <span>MAE</span>
+                <b id="maeValue">—</b>
+              </div>
+
+              <div>
+                <span>R² Score</span>
+                <b id="r2Value">—</b>
+              </div>
+            </div>
+
+            <div class="quick-card">
+              <h3>
+                <i class="fa-solid fa-lightbulb"></i>
+                Quick Insight
+              </h3>
+
+              <p id="quickInsight">
+                Enter your details and predict your score to receive a helpful insight.
+              </p>
+
+              <span class="heart">♥</span>
+            </div>
+
+          </div>
+
+
+          <!-- NEW: DAILY SUCCESS PLAN -->
+          <div class="daily-plan">
+
+            <div class="daily-plan-heading">
+              <span><i class="fa-solid fa-calendar-check"></i></span>
+
+              <div>
+                <h3>Your Daily Success Plan</h3>
+                <p>Small steps. Big achievements.</p>
+              </div>
+            </div>
+
+            <div class="daily-plan-item">
+              <span class="plan-icon purple-icon">
+                <i class="fa-solid fa-book-open"></i>
+              </span>
+
+              <div>
+                <b>Focused Learning</b>
+                <small>Spend time revising important topics.</small>
+              </div>
+
+              <i class="fa-solid fa-check-circle plan-check"></i>
+            </div>
+
+            <div class="daily-plan-item">
+              <span class="plan-icon blue-icon">
+                <i class="fa-solid fa-clock"></i>
+              </span>
+
+              <div>
+                <b>Manage Your Time</b>
+                <small>Follow a simple and consistent routine.</small>
+              </div>
+
+              <i class="fa-solid fa-check-circle plan-check"></i>
+            </div>
+
+            <div class="daily-plan-item">
+              <span class="plan-icon pink-icon">
+                <i class="fa-solid fa-heart"></i>
+              </span>
+
+              <div>
+                <b>Take Care of Yourself</b>
+                <small>Balance study, sleep and relaxation.</small>
+              </div>
+
+              <i class="fa-solid fa-check-circle plan-check"></i>
+            </div>
+
+            <div class="daily-plan-footer">
+              <i class="fa-solid fa-star"></i>
+              Believe in yourself. Keep growing!
+            </div>
+
+          </div>
+          <!-- END DAILY SUCCESS PLAN -->
+
+        </section>
+
+      </div>
+
+
+      <!-- FEATURE STRIP -->
+      <div class="feature-strip">
+
+        <div>
+          <span><i class="fa-solid fa-bullseye"></i></span>
+          Accurate<br>Prediction
+        </div>
+
+        <div>
+          <span><i class="fa-solid fa-shield-halved"></i></span>
+          Reliable &amp; Efficient
+        </div>
+
+        <div>
+          <span><i class="fa-solid fa-rocket"></i></span>
+          Powered by<br>Machine Learning
+        </div>
+
+        <div>
+          <span><i class="fa-solid fa-medal"></i></span>
+          Plan Better, Score Higher
+        </div>
+
+      </div>
+
+
+      <!-- HOW EDUPREDICT WORKS -->
+      <section class="workflow-section">
+
+        <div class="workflow-heading">
+
+          <div class="eyebrow">
+            YOUR JOURNEY TO BETTER PERFORMANCE
+          </div>
+
+          <h2>
+            How <span>EduPredict</span> Works
+          </h2>
+
+          <p>
+            Three simple steps to explore your academic potential.
+          </p>
+
+        </div>
+
+        <div class="workflow-grid">
+
+          <article class="workflow-card workflow-purple">
+            <div class="workflow-number">01</div>
+            <div class="workflow-icon">
+              <i class="fa-solid fa-user-pen"></i>
+            </div>
+            <h3>Enter Your Details</h3>
+            <p>
+              Provide your academic, personal and lifestyle information
+              through the prediction form.
+            </p>
+            <span class="workflow-tag">Student Information</span>
+          </article>
+
+          <article class="workflow-card workflow-blue">
+            <div class="workflow-number">02</div>
+            <div class="workflow-icon">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3>ML Analysis</h3>
+            <p>
+              Your details are processed by the trained Machine Learning
+              model to analyse patterns.
+            </p>
+            <span class="workflow-tag">Smart Analysis</span>
+          </article>
+
+          <article class="workflow-card workflow-pink">
+            <div class="workflow-number">03</div>
+            <div class="workflow-icon">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3>Get Your Prediction</h3>
+            <p>
+              Explore your predicted exam score and use the insights
+              to plan your learning journey.
+            </p>
+            <span class="workflow-tag">Performance Insights</span>
+          </article>
+
+        </div>
+
+        <div class="workflow-footer">
+          <i class="fa-solid fa-lightbulb"></i>
+          <span>
+            Every small step towards learning creates a brighter future.
+          </span>
+          <b>♡</b>
+        </div>
+
+      </section>
+
+    </section>
+
+
+    <!-- ABOUT PAGE -->
+    <section class="page" id="page-about">
+
+      <div class="hero sub-hero">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+            SMART PREDICTION FOR A BRIGHTER FUTURE
+          </div>
+
+          <h1>
+            About <span>EduPredict</span>
+          </h1>
+
+          <h2>Smart Prediction for a Brighter Future</h2>
+
+          <p>
+            EduPredict is a Machine Learning based web application that predicts
+            student exam scores using academic and personal details. It helps
+            students understand their performance and plan better for their studies.
+          </p>
+
+        </div>
+
+        <div class="hero-art about-art tech-art">
+
+          <div class="tech-orbit orbit-one"></div>
+          <div class="tech-orbit orbit-two"></div>
+
+          <div class="tech-main-circle">
+            <i class="fa-solid fa-brain"></i>
+            <span>SMART<br>LEARNING</span>
+          </div>
+
+          <div class="tech-float tech-python">
+            <i class="fa-brands fa-python"></i>
+            <span>Python</span>
+          </div>
+
+          <div class="tech-float tech-ml">
+            <i class="fa-solid fa-robot"></i>
+            <span>Machine Learning</span>
+          </div>
+
+          <div class="tech-float tech-web">
+            <i class="fa-solid fa-code"></i>
+            <span>Web Technology</span>
+          </div>
+
+          <div class="tech-float tech-data">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Data Insights</span>
+          </div>
+
+          <div class="tech-art-caption">
+            <strong>Technology Meets Education</strong>
+            <span>Learn • Analyse • Predict</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ABOUT CARDS -->
+      <div class="about-grid">
+
+        <article class="panel overview-card">
+
+          <div class="panel-heading gradient-heading">
+            <i class="fa-solid fa-bullseye"></i>
+            Project Overview
+          </div>
+
+          <p>
+            EduPredict uses Machine Learning to analyse important academic
+            and personal factors to estimate a student's exam score.
+          </p>
+
+          <p class="muted">
+            The goal is to help students identify strengths and areas
+            where they can improve.
+          </p>
+
+        </article>
+
+
+        <article class="panel tech-card">
+
+          <div class="panel-heading gradient-heading">
+            <i class="fa-solid fa-gears"></i>
+            Technologies Used
+          </div>
+
+          <div class="tech-list">
+            <div><b>Py</b><span>Python</span></div>
+            <div><b>Fl</b><span>Flask</span></div>
+            <div><b>ML</b><span>Scikit-learn</span></div>
+            <div><b>5</b><span>HTML5</span></div>
+            <div><b>3</b><span>CSS3</span></div>
+            <div><b>JS</b><span>JavaScript</span></div>
+          </div>
+
+        </article>
+
+
+        <article class="panel key-card">
+
+          <div class="panel-heading gradient-heading">
+            <i class="fa-solid fa-star"></i>
+            Key Features
+          </div>
+
+          <ul class="check-list">
+            <li>Predict expected exam scores</li>
+            <li>Analyse 19 student performance features</li>
+            <li>Understand important performance factors</li>
+            <li>Simple and user-friendly interface</li>
+            <li>Light and dark display modes</li>
+          </ul>
+
+        </article>
+
+
+        <article class="quote-card">
+          <div class="quote-mark">“</div>
+          <blockquote>
+            Every student deserves the right guidance to achieve their goals.
+          </blockquote>
+          <div class="quote-cap">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- INSIGHTS PAGE -->
+    <section class="page" id="page-insights">
+
+      <div class="hero insights-hero">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+            DISCOVER YOUR LEARNING PATTERNS
+          </div>
+
+          <h1>
+            Performance <span>Insights</span>
+          </h1>
+
+          <h2>Explore Your Academic Journey</h2>
+
+          <p>
+            Discover key patterns and useful information from your academic data.
+            Understand your performance and keep improving.
+          </p>
+
+        </div>
+
+        <div class="insight-art">
+
+          <div class="insight-glow"></div>
+
+          <div class="insight-decoration insight-bulb">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+
+          <div class="insight-decoration insight-books">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+
+          <div class="insight-decoration insight-growth">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+
+          <img
+            class="insight-student-image"
+            src="{{ url_for('static', filename='images/student-hero.png') }}"
+            alt="Student exploring academic performance insights"
+          >
+
+          <div class="insight-message">
+            <span>✦</span>
+            Learn Better,
+            <strong>Achieve Higher!</strong>
+            <span>♡</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- METRIC CARDS -->
+      <div class="metric-grid">
+
+        <div class="metric purple">
+          <span><i class="fa-solid fa-trophy"></i></span>
+          <div>
+            <small>Predicted Score</small>
+            <b id="insightScore">--.-- / 100</b>
+          </div>
+        </div>
+
+        <div class="metric green">
+          <span><i class="fa-solid fa-circle-check"></i></span>
+          <div>
+            <small>Model Accuracy (R²)</small>
+            <b id="insightR2">—</b>
+          </div>
+        </div>
+
+        <div class="metric orange">
+          <span><i class="fa-solid fa-chart-column"></i></span>
+          <div>
+            <small>Mean Absolute Error</small>
+            <b id="insightMae">—</b>
+          </div>
+        </div>
+
+        <div class="metric blue">
+          <span><i class="fa-solid fa-brain"></i></span>
+          <div>
+            <small>Model Type</small>
+            <b id="insightModel">Linear Regression</b>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- INSIGHTS GRID -->
+      <div class="insights-grid">
+
+        <article class="panel chart-card">
+
+          <div class="panel-heading gradient-heading">
+            <i class="fa-solid fa-chart-bar"></i>
+            Performance Factors
+          </div>
+
+          <div class="bars-chart">
+            <div><span>Attendance</span><i style="--w:91%"></i></div>
+            <div><span>Hours Studied</span><i style="--w:86%"></i></div>
+            <div><span>Previous Scores</span><i style="--w:79%"></i></div>
+            <div><span>Tutoring Sessions</span><i style="--w:62%"></i></div>
+            <div><span>Sleep Hours</span><i style="--w:55%"></i></div>
+          </div>
+
+          <p class="chart-note">
+            Illustrative visual only — these bars are not measured feature importance values.
+          </p>
+
+        </article>
+
+
+        <article class="panel tips-card">
+
+          <div class="panel-heading gradient-heading">
+            <i class="fa-solid fa-lightbulb"></i>
+            Quick Tips
+          </div>
+
+          <ul class="check-list">
+            <li>Maintain consistent attendance.</li>
+            <li>Build a regular study routine.</li>
+            <li>Get sufficient sleep.</li>
+            <li>Review previous test performance.</li>
+          </ul>
+
+          <div class="tip-quote">
+            Small efforts today lead to big results tomorrow. ♡
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- MINI INSIGHTS -->
+      <div class="mini-insights">
+
+        <div>
+          <i class="fa-solid fa-chart-line"></i>
+          <b>Consistency</b>
+          <small>Regular study habits can support learning.</small>
+        </div>
+
+        <div>
+          <i class="fa-solid fa-clock"></i>
+          <b>Time Management</b>
+          <small>Plan focused study sessions.</small>
+        </div>
+
+        <div>
+          <i class="fa-solid fa-star"></i>
+          <b>Keep Improving</b>
+          <small>Use feedback to set realistic goals.</small>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- HELP PAGE -->
+    <section class="page" id="page-help">
+
+      <div class="hero help-hero">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+            WE ARE HERE TO SUPPORT YOU
+          </div>
+
+          <h1>
+            How Can We <span>Help?</span>
+          </h1>
+
+          <h2>Get Support &amp; Find Answers</h2>
+
+          <p>
+            Find answers to common questions and learn how to use the system.
+            We are here to make your experience easier.
+          </p>
+
+        </div>
+
+        <div class="help-art">
+          <div class="headset">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div class="art-caption">
+            You're<br>Not Alone! ♡
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- HELP GRID -->
+      <div class="help-grid">
+
+        <article class="panel how-card">
+
+          <div class="panel-heading gradient-heading">
+            <i class="fa-solid fa-list-check"></i>
+            How to Use?
+          </div>
+
+          <ol class="steps">
+            <li><b>1</b><span>Go to the Home page.</span></li>
+            <li><b>2</b><span>Enter all 19 student details.</span></li>
+            <li><b>3</b><span>Click “Predict Score”.</span></li>
+            <li><b>4</b><span>View your prediction and insights.</span></li>
+          </ol>
+
+        </article>
+
+
+        <article class="panel faq-card">
+
+          <div class="panel-heading gradient-heading">
+            <i class="fa-solid fa-circle-question"></i>
+            Frequently Asked Questions
+          </div>
+
+          <details>
+            <summary>What is EduPredict?</summary>
+            <p>
+              EduPredict estimates an exam score from the academic
+              and personal inputs supported by the trained model.
+            </p>
+          </details>
+
+          <details>
+            <summary>How accurate is the prediction?</summary>
+            <p>
+              Model performance depends on the training data and evaluation results.
+              Check the metrics displayed for your model.
+            </p>
+          </details>
+
+          <details>
+            <summary>Which algorithm is used?</summary>
+            <p>
+              EduPredict uses a trained Linear Regression model.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I use this for any student?</summary>
+            <p>
+              Use inputs that follow the same definitions and ranges
+              as the model's training data.
+            </p>
+          </details>
+
+          <details>
+            <summary>What factors affect the prediction?</summary>
+            <p>
+              The model uses six numerical and thirteen categorical features.
+            </p>
+          </details>
+
+        </article>
+
+
+        <article class="panel trouble-card">
+
+          <div class="panel-heading gradient-heading">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            Troubleshooting
+          </div>
+
+          <ul class="check-list">
+            <li>Ensure all fields are filled.</li>
+            <li>Enter valid numeric values.</li>
+            <li>Check that the trained model is connected.</li>
+            <li>Refresh the page if an error occurs.</li>
+          </ul>
+
+        </article>
+
+
+        <article class="panel contact-card">
+
+          <div class="panel-heading gradient-heading">
+            <i class="fa-solid fa-envelope"></i>
+            Contact Support
+          </div>
+
+          <p>Need help setting up the project?</p>
+
+          <p class="muted">
+            Update this section with your official project contact details before publishing.
+          </p>
+
+        </article>
+
+
+        <article class="panel vision-card">
+
+          <div class="panel-heading gradient-heading">
+            <i class="fa-solid fa-star"></i>
+            Our Vision
+          </div>
+
+          <p>
+            To empower every student with useful insights
+            for a brighter academic future.
+          </p>
+
+          <b>Learn • Improve • Achieve ♡</b>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+      © 2026 EduPredict &nbsp; | &nbsp;
+      Student Performance Prediction System &nbsp;
+      <span>♥</span>
+    </footer>
+
+  </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
