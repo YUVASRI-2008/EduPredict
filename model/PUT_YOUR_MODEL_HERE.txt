@@ -1,2 +1,0 @@
-Copy your trained .pkl/.joblib model into this folder and update MODEL_PATH in config.py.
-Do not rename or retrain your model unless needed. Confirm the exact training feature order.
